@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>Мои цели</h2>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Текущая цель</h5>
+                {% if goal %}
+                    <p><strong>Тип цели:</strong> {{ goal.get_goal_type_display }}</p>
+                    <p><strong>Целевой вес:</strong> {{ goal.target_weight }} кг</p>
+                    <p><strong>Дата установки:</strong> {{ goal.start_date }}</p>
+                {% else %}
+                    <p>Цель еще не установлена</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="id_goal_type" class="form-label">Тип цели:</label>
+                {{ form.goal_type }}
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_target_weight" class="form-label">Целевой вес (кг):</label>
+                {{ form.target_weight }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Сохранить цель</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+        
+        <div class="mt-4">
+            <h5>Рекомендации по целям:</h5>
+            <ul>
+                <li><strong>Похудение:</strong> дефицит 500 ккал/день</li>
+                <li><strong>Поддержание:</strong> баланс калорий</li>
+                <li><strong>Набор массы:</strong> профицит 300 ккал/день</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

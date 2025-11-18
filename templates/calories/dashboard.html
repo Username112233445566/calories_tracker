@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Дашборд</h2>
+        
+        <!-- Статистика за сегодня -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ today_summary.total_calories }} ккал</h5>
+                        <p class="card-text">Съедено сегодня</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ today_summary.total_burned }} ккал</h5>
+                        <p class="card-text">Сожжено сегодня</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ today_summary.balance }} ккал</h5>
+                        <p class="card-text">Баланс</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Быстрые действия -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <a href="{% url 'add_food' %}" class="btn btn-primary btn-lg w-100">Добавить прием пищи</a>
+            </div>
+            <div class="col-md-6">
+                <a href="{% url 'add_workout' %}" class="btn btn-success btn-lg w-100">Добавить тренировку</a>
+            </div>
+        </div>
+
+        <!-- Последние записи -->
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Последние приемы пищи</h4>
+                {% for entry in food_entries %}
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h6 class="card-title">{{ entry.name }}</h6>
+                        <p class="card-text">{{ entry.calories }} ккал • {{ entry.get_meal_type_display }}</p>
+                    </div>
+                </div>
+                {% empty %}
+                <p>Нет записей о питании</p>
+                {% endfor %}
+            </div>
+            
+            <div class="col-md-6">
+                <h4>Последние тренировки</h4>
+                {% for workout in workouts %}
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h6 class="card-title">{{ workout.activity }}</h6>
+                        <p class="card-text">{{ workout.calories_burned }} ккал • {{ workout.duration }} мин</p>
+                    </div>
+                </div>
+                {% empty %}
+                <p>Нет записей о тренировках</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Ваш профиль</h5>
+                <p><strong>Цель:</strong> 
+                    {% if goal %}
+                        {{ goal.get_goal_type_display }} до {{ goal.target_weight }}кг
+                    {% else %}
+                        Не установлена
+                    {% endif %}
+                </p>
+                <p><strong>Дневная норма:</strong> {{ daily_goal }} ккал</p>
+                <p><strong>Вес:</strong> {{ profile.weight }} кг</p>
+                <p><strong>Рост:</strong> {{ profile.height }} см</p>
+                <a href="{% url 'profile' %}" class="btn btn-outline-primary w-100">Редактировать профиль</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1>Добро пожаловать в Calories Tracker!</h1>
+        <p class="lead">Отслеживайте калории, тренировки и достигайте своих целей</p>
+        
+        {% if not user.is_authenticated %}
+            <div class="mt-4">
+                <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-3">Войти</a>
+                <a href="{% url 'register' %}" class="btn btn-success btn-lg">Регистрация</a>
+            </div>
+        {% else %}
+            <div class="mt-4">
+                <a href="{% url 'dashboard' %}" class="btn btn-success btn-lg">Перейти к дашборду</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

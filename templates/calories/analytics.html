@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2>Аналитика</h2>
+        
+        {% if not calories_consumed %}
+            <div class="alert alert-info">
+                <h4>Нет данных для анализа</h4>
+                <p>Добавьте записи о питании и тренировках, чтобы увидеть статистику.</p>
+                <a href="{% url 'add_food' %}" class="btn btn-primary">Добавить прием пищи</a>
+                <a href="{% url 'add_workout' %}" class="btn btn-success">Добавить тренировку</a>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Калории за неделю</h5>
+                            <canvas id="caloriesChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Баланс калорий</h5>
+                            <canvas id="balanceChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Распределение по приемам пищи</h5>
+                            <canvas id="mealChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Активность</h5>
+                            <canvas id="workoutChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if calories_consumed %}
+<script>
+    window.chartData = {
+        dates: {{ dates|safe }},
+        calories_consumed: {{ calories_consumed|safe }},
+        calories_burned: {{ calories_burned|safe }},
+        meal_distribution: {
+            breakfast: {{ meal_distribution.breakfast }},
+            lunch: {{ meal_distribution.lunch }},
+            dinner: {{ meal_distribution.dinner }},
+            snack: {{ meal_distribution.snack }}
+        }
+    };
+</script>
+<script src="/static/js/analytics.js"></script>
+{% endif %}
+{% endblock %}

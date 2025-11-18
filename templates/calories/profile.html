@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>Редактировать профиль</h2>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Текущие данные</h5>
+                <p><strong>Дневная норма:</strong> {{ profile.calculate_daily_calories }} ккал</p>
+                <p><strong>Возраст:</strong> {{ profile.age }} лет</p>
+                <p><strong>Вес:</strong> {{ profile.weight }} кг</p>
+                <p><strong>Рост:</strong> {{ profile.height }} см</p>
+                <p><strong>Пол:</strong> {{ profile.get_gender_display }}</p>
+                <p><strong>Активность:</strong> {{ profile.get_activity_level_display }}</p>
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="id_age" class="form-label">Возраст:</label>
+                        {{ form.age }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="id_weight" class="form-label">Вес (кг):</label>
+                        {{ form.weight }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="id_height" class="form-label">Рост (см):</label>
+                        {{ form.height }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="id_gender" class="form-label">Пол:</label>
+                        {{ form.gender }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_activity_level" class="form-label">Уровень активности:</label>
+                {{ form.activity_level }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
